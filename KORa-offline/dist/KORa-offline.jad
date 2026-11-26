@@ -1,0 +1,11 @@
+MIDlet-Vendor: Jollybox
+MIDlet-Version: 1.70
+Nokia-MIDlet-On-Screen-Keypad: no
+Nokia-MIDlet-App-Orientation: landscape
+MIDlet-Name: K.O. Racing 3D
+MIDlet-1: K.O. Racing 3D,/images/icon.png,KORa
+MicroEdition-Configuration: CLDC-1.1
+MicroEdition-Profile: MIDP-2.0
+MIDlet-Permissions: javax.microedition.io.Connector.bluetooth.client,javax.microedition.io.Connector.bluetooth.server
+MIDlet-Jar-URL: KORa-offline.jar
+MIDlet-Jar-Size: 1237754

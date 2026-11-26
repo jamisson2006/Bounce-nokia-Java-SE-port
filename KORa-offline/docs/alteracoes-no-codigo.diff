@@ -1,0 +1,650 @@
+diff -ruN original/Class_1977.java offline/Class_1977.java
+--- original/Class_1977.java	2026-11-26 04:34:46.363954896 +0000
++++ offline/Class_1977.java	2026-11-26 04:34:46.369760946 +0000
+@@ -5,9 +5,6 @@
+ import java.io.DataInputStream;
+ import java.io.IOException;
+ import java.io.InputStream;
+-import java.io.OutputStream;
+-import javax.microedition.io.Connector;
+-import javax.microedition.io.HttpConnection;
+ 
+ public final class Class_1977 {
+     private String var_a8 = Class_2b1.var_7c1 + "?a=b";
+@@ -55,50 +52,8 @@
+         return this.var_241[n];
+     }
+ 
+-    public static byte[] sub_107(String string, boolean bl, byte[] object) {
+-        try {
+-            int n;
+-            Class_14e6.var_616 = 1;
+-            Class_14e6.sub_155();
+-            string = (HttpConnection)Connector.open((String)string);
+-            string.setRequestMethod("POST");
+-            Class_14e6.var_616 = 2;
+-            Class_14e6.sub_155();
+-            if (object != null) {
+-                OutputStream outputStream = string.openOutputStream();
+-                outputStream.write((byte[])object);
+-                outputStream.close();
+-            }
+-            Class_14e6.var_616 = 3;
+-            Class_14e6.sub_155();
+-            object = string.openInputStream();
+-            int n2 = 0;
+-            byte[] byArray = new byte[4096];
+-            do {
+-                if ((n = ((InputStream)object).read(byArray, n2, 128)) <= 0) continue;
+-                n2 += n;
+-            } while (n > 0);
+-            Class_14e6.var_616 = 0;
+-            if (n2 > 0) {
+-                String string2 = new String(byArray, 0, n2);
+-                if (string2.indexOf("Error") >= 0) {
+-                    return new byte[0];
+-                }
+-            } else {
+-                return new byte[0];
+-            }
+-            ((InputStream)object).close();
+-            string.close();
+-            if (bl) {
+-                return Class_e06.sub_621(byArray);
+-            }
+-            return byArray;
+-        }
+-        catch (Exception exception) {
+-            Class_14e6.var_616 = 0;
+-            exception.printStackTrace();
+-            return null;
+-        }
++    public static byte[] sub_107(String string, boolean bl, byte[] byArray) {
++        return null;
+     }
+ 
+     public final boolean sub_127(int n) {
+diff -ruN original/Class_410.java offline/Class_410.java
+--- original/Class_410.java	2026-11-26 04:34:46.364277061 +0000
++++ offline/Class_410.java	2026-11-26 04:34:46.369982552 +0000
+@@ -2,14 +2,10 @@
+  * Decompiled with CFR 0.152.
+  */
+ import java.io.IOException;
+-import javax.microedition.io.Connector;
+ import javax.microedition.lcdui.Canvas;
+ import javax.microedition.lcdui.Graphics;
+ import javax.microedition.lcdui.Image;
+ import javax.microedition.lcdui.game.GameCanvas;
+-import javax.wireless.messaging.Message;
+-import javax.wireless.messaging.MessageConnection;
+-import javax.wireless.messaging.TextMessage;
+ 
+ public abstract class Class_410 {
+     public static Class_7b5 var_a6 = new Class_7b5(0.0f, 0.0f, 0.0f, 0.0f);
+@@ -168,26 +164,7 @@
+     }
+ 
+     public static boolean sub_96(String string, String string2) {
+-        System.out.println(string + ": " + string2);
+-        string = "sms://" + string;
+-        MessageConnection messageConnection = null;
+-        try {
+-            messageConnection = (MessageConnection)Connector.open((String)string);
+-            string = (TextMessage)messageConnection.newMessage("text");
+-            string.setPayloadText(string2);
+-            messageConnection.send((Message)string);
+-            messageConnection.close();
+-            return true;
+-        }
+-        catch (Exception exception) {
+-            if (messageConnection != null) {
+-                try {
+-                    messageConnection.close();
+-                }
+-                catch (Exception exception2) {}
+-            }
+-            return false;
+-        }
++        return false;
+     }
+ 
+     public static int sub_ca(byte[] byArray, int n) {
+diff -ruN original/Class_6af.java offline/Class_6af.java
+--- original/Class_6af.java	2026-11-26 04:34:46.364543123 +0000
++++ offline/Class_6af.java	2026-11-26 04:34:46.370286113 +0000
+@@ -144,8 +144,6 @@
+             class_6af.var_1026 = new Class_393(class_6af.var_fda, 0, 0, 300, 30, 156);
+             class_6af.var_fda.sub_108(class_6af.var_1026, (byte)0);
+         }
+-        class_6af2.var_43c = new Class_14f3(null, 0, 0, 157, Class_410.var_f7);
+-        class_6af2.var_60.sub_108(class_6af2.var_43c, (byte)1);
+         class_6af2.var_351 = new Class_14f3(null, 0, 0, 233, Class_410.var_f7);
+         class_6af2.var_39a = new Class_14f3(null, 0, 0, 132, Class_410.var_f7);
+         class_6af2.var_60.sub_108(class_6af2.var_39a, (byte)1);
+@@ -1674,7 +1672,6 @@
+         this.var_728 = new Class_7a8(null, 0, 0, 54, Class_410.var_f7);
+         this.var_232.sub_108(this.var_728, (byte)0);
+         this.var_735 = new Class_7a8(null, 0, 0, 227, Class_410.var_f7);
+-        this.var_232.sub_108(this.var_735, (byte)0);
+         this.var_48e = new Class_7a8(null, 0, 0, 154, Class_410.var_f7);
+         Class_6af class_6af = this;
+         this.var_4b8 = new Class_1082(null, 0, 0, class_6af.var_c9d, class_6af.var_cad, 9, true);
+diff -ruN original/KORa.java offline/KORa.java
+--- original/KORa.java	2026-11-26 04:34:46.366669501 +0000
++++ offline/KORa.java	2026-11-26 04:34:46.371133136 +0000
+@@ -113,24 +113,7 @@
+     }
+ 
+     protected void startApp() {
+-        if (true) {
+-            this.sub_18();
+-            return;
+-        }
+-        if (var_6a8) {
+-            return;
+-        }
+-        var_6a8 = true;
+-        var_4b0 = new Hashtable();
+-        var_4b0.put("staticAdOnlyOnFailure", "false");
+-        var_4b0.put("staticAdTemplate", "staticAd_start.txt");
+-        var_4b0.put("zoneId", "12791");
+-        var_4b0.put("viewMandatory", "true");
+-        var_4b0.put("staticAdPosition", "0");
+-        var_4b0.put("staticAdResource", "Your_Resource_Name.Extention");
+-        var_4b0.put("supportedScreens", "352x288|300x250|216x162|168x126|120x90");
+-        var_4b0.put("showAds", "true");
+-        new Class_29((MIDlet)this, var_4b0).sub_3c5();
++        this.sub_18();
+     }
+ }
+ 
+diff -ruN original/vParser/JSONArray.java offline/vParser/JSONArray.java
+--- original/vParser/JSONArray.java	2026-11-26 04:34:46.366762626 +0000
++++ offline/vParser/JSONArray.java	1970-01-01 00:00:00.000000000 +0000
+@@ -1,65 +0,0 @@
+-/*
+- * Decompiled with CFR 0.152.
+- */
+-package vParser;
+-
+-import java.util.Vector;
+-import vParser.JSONException;
+-import vParser.JSONTokener;
+-
+-public class JSONArray {
+-    private Vector a = new Vector();
+-
+-    public JSONArray() {
+-    }
+-
+-    public JSONArray(JSONTokener jSONTokener) {
+-        this();
+-        if (jSONTokener.nextClean() != '[') {
+-            throw jSONTokener.syntaxError("A JSONArray text must start with '['");
+-        }
+-        if (jSONTokener.nextClean() == ']') {
+-            return;
+-        }
+-        jSONTokener.back();
+-        block4: while (true) {
+-            if (jSONTokener.nextClean() == ',') {
+-                jSONTokener.back();
+-                this.a.addElement(null);
+-            } else {
+-                jSONTokener.back();
+-                this.a.addElement(jSONTokener.nextValue());
+-            }
+-            switch (jSONTokener.nextClean()) {
+-                case ',': 
+-                case ';': {
+-                    if (jSONTokener.nextClean() == ']') {
+-                        return;
+-                    }
+-                    jSONTokener.back();
+-                    continue block4;
+-                }
+-                case ']': {
+-                    return;
+-                }
+-            }
+-            break;
+-        }
+-        throw jSONTokener.syntaxError("Expected a ',' or ']'");
+-    }
+-
+-    public Object get(int n) {
+-        int n2 = n;
+-        JSONArray jSONArray = this;
+-        jSONArray = n2 < 0 || n2 >= jSONArray.length() ? null : (JSONArray)jSONArray.a.elementAt(n2);
+-        if (jSONArray == null) {
+-            throw new JSONException("JSONArray[" + n + "] not found.");
+-        }
+-        return jSONArray;
+-    }
+-
+-    public int length() {
+-        return this.a.size();
+-    }
+-}
+-
+diff -ruN original/vParser/JSONException.java offline/vParser/JSONException.java
+--- original/vParser/JSONException.java	2026-11-26 04:34:46.366830396 +0000
++++ offline/vParser/JSONException.java	1970-01-01 00:00:00.000000000 +0000
+@@ -1,12 +0,0 @@
+-/*
+- * Decompiled with CFR 0.152.
+- */
+-package vParser;
+-
+-public class JSONException
+-extends Exception {
+-    public JSONException(String string) {
+-        super(string);
+-    }
+-}
+-
+diff -ruN original/vParser/JSONObject.java offline/vParser/JSONObject.java
+--- original/vParser/JSONObject.java	2026-11-26 04:34:46.366843807 +0000
++++ offline/vParser/JSONObject.java	1970-01-01 00:00:00.000000000 +0000
+@@ -1,172 +0,0 @@
+-/*
+- * Decompiled with CFR 0.152.
+- */
+-package vParser;
+-
+-import java.util.Enumeration;
+-import java.util.Hashtable;
+-import vParser.JSONArray;
+-import vParser.JSONException;
+-import vParser.JSONTokener;
+-import vParser.a;
+-
+-public class JSONObject {
+-    private Hashtable a;
+-    public static final Object NULL = new a();
+-
+-    public JSONObject() {
+-        this.a = new Hashtable();
+-    }
+-
+-    public JSONObject(JSONTokener jSONTokener) {
+-        this();
+-        if (jSONTokener.nextClean() != '{') {
+-            throw jSONTokener.syntaxError("A JSONObject text must begin with '{'");
+-        }
+-        block8: while (true) {
+-            char c = jSONTokener.nextClean();
+-            switch (c) {
+-                case '\u0000': {
+-                    throw jSONTokener.syntaxError("A JSONObject text must end with '}'");
+-                }
+-                case '}': {
+-                    return;
+-                }
+-            }
+-            jSONTokener.back();
+-            String string = jSONTokener.nextValue().toString();
+-            c = jSONTokener.nextClean();
+-            if (c == '=') {
+-                if (jSONTokener.next() != '>') {
+-                    jSONTokener.back();
+-                }
+-            } else if (c != ':') {
+-                throw jSONTokener.syntaxError("Expected a ':' after a key");
+-            }
+-            Object object = jSONTokener.nextValue();
+-            JSONObject jSONObject = this;
+-            if (string == null) {
+-                throw new JSONException("Null key.");
+-            }
+-            if (object != null) {
+-                jSONObject.a.put(string, object);
+-            } else {
+-                jSONObject.a.remove(string);
+-            }
+-            switch (jSONTokener.nextClean()) {
+-                case ',': 
+-                case ';': {
+-                    if (jSONTokener.nextClean() == '}') {
+-                        return;
+-                    }
+-                    jSONTokener.back();
+-                    continue block8;
+-                }
+-                case '}': {
+-                    return;
+-                }
+-            }
+-            break;
+-        }
+-        throw jSONTokener.syntaxError("Expected a ',' or '}'");
+-    }
+-
+-    public JSONObject(Hashtable hashtable) {
+-        if (hashtable == null) {
+-            this.a = new Hashtable();
+-            return;
+-        }
+-        this.a = new Hashtable(hashtable.size());
+-        Enumeration enumeration = hashtable.keys();
+-        while (enumeration.hasMoreElements()) {
+-            Object k = enumeration.nextElement();
+-            this.a.put(k, hashtable.get(k));
+-        }
+-    }
+-
+-    public JSONObject(String string) {
+-        this(new JSONTokener(string));
+-    }
+-
+-    public Object get(String string) {
+-        String string2 = string;
+-        JSONObject jSONObject = this;
+-        jSONObject = string2 == null ? null : (JSONObject)jSONObject.a.get(string2);
+-        if (jSONObject == null) {
+-            throw new JSONException("JSONObject[" + JSONObject.a(string) + "] not found.");
+-        }
+-        return jSONObject;
+-    }
+-
+-    public JSONArray getJSONArray(String string) {
+-        Object object = this.get(string);
+-        if (object instanceof JSONArray) {
+-            return (JSONArray)object;
+-        }
+-        throw new JSONException("JSONObject[" + JSONObject.a(string) + "] is not a JSONArray.");
+-    }
+-
+-    public Enumeration keys() {
+-        return this.a.keys();
+-    }
+-
+-    private static String a(String string) {
+-        if (string == null || string.length() == 0) {
+-            return "\"\"";
+-        }
+-        char c = '\u0000';
+-        int n = string.length();
+-        StringBuffer stringBuffer = new StringBuffer(n + 4);
+-        stringBuffer.append('\"');
+-        block9: for (int i = 0; i < n; ++i) {
+-            char c2 = c;
+-            c = string.charAt(i);
+-            switch (c) {
+-                case '\"': 
+-                case '\\': {
+-                    stringBuffer.append('\\');
+-                    stringBuffer.append(c);
+-                    continue block9;
+-                }
+-                case '/': {
+-                    if (c2 == '<') {
+-                        stringBuffer.append('\\');
+-                    }
+-                    stringBuffer.append(c);
+-                    continue block9;
+-                }
+-                case '\b': {
+-                    stringBuffer.append("\\b");
+-                    continue block9;
+-                }
+-                case '\t': {
+-                    stringBuffer.append("\\t");
+-                    continue block9;
+-                }
+-                case '\n': {
+-                    stringBuffer.append("\\n");
+-                    continue block9;
+-                }
+-                case '\f': {
+-                    stringBuffer.append("\\f");
+-                    continue block9;
+-                }
+-                case '\r': {
+-                    stringBuffer.append("\\r");
+-                    continue block9;
+-                }
+-                default: {
+-                    if (c < ' ') {
+-                        String string2 = "000" + Integer.toHexString(c);
+-                        stringBuffer.append("\\u" + string2.substring(string2.length() - 4));
+-                        continue block9;
+-                    }
+-                    stringBuffer.append(c);
+-                }
+-            }
+-        }
+-        stringBuffer.append('\"');
+-        return stringBuffer.toString();
+-    }
+-}
+-
+diff -ruN original/vParser/JSONTokener.java offline/vParser/JSONTokener.java
+--- original/vParser/JSONTokener.java	2026-11-26 04:34:46.366862148 +0000
++++ offline/vParser/JSONTokener.java	1970-01-01 00:00:00.000000000 +0000
+@@ -1,198 +0,0 @@
+-/*
+- * Decompiled with CFR 0.152.
+- */
+-package vParser;
+-
+-import vParser.JSONArray;
+-import vParser.JSONException;
+-import vParser.JSONObject;
+-
+-/*
+- * Duplicate member names - consider using --renamedupmembers true
+- */
+-public class JSONTokener {
+-    private int a;
+-    private String a = 0;
+-
+-    public JSONTokener(String string) {
+-        this.a = string;
+-    }
+-
+-    public void back() {
+-        if (this.a > 0) {
+-            --this.a;
+-        }
+-    }
+-
+-    public char next() {
+-        JSONTokener jSONTokener = this;
+-        if (jSONTokener.a < jSONTokener.a.length()) {
+-            char c = this.a.charAt(this.a);
+-            ++this.a;
+-            return c;
+-        }
+-        return '\u0000';
+-    }
+-
+-    private String a(int n) {
+-        int n2 = this.a;
+-        int n3 = n2 + n;
+-        if (n3 >= this.a.length()) {
+-            throw this.syntaxError("Substring bounds error");
+-        }
+-        this.a += n;
+-        return this.a.substring(n2, n3);
+-    }
+-
+-    public char nextClean() {
+-        char c;
+-        block4: while (true) {
+-            if ((c = this.next()) == '/') {
+-                switch (this.next()) {
+-                    case '/': {
+-                        while ((c = this.next()) != '\n' && c != '\r' && c != '\u0000') {
+-                        }
+-                        continue block4;
+-                    }
+-                    case '*': {
+-                        while (true) {
+-                            if ((c = this.next()) == '\u0000') {
+-                                throw this.syntaxError("Unclosed comment.");
+-                            }
+-                            if (c != '*') continue;
+-                            if (this.next() == '/') continue block4;
+-                            this.back();
+-                        }
+-                    }
+-                }
+-                this.back();
+-                return '/';
+-            }
+-            if (c == '#') {
+-                while ((c = this.next()) != '\n' && c != '\r' && c != '\u0000') {
+-                }
+-                continue;
+-            }
+-            if (c == '\u0000' || c > ' ') break;
+-        }
+-        return c;
+-    }
+-
+-    public Object nextValue() {
+-        char c = this.nextClean();
+-        switch (c) {
+-            case '\"': 
+-            case '\'': {
+-                char c2 = c;
+-                JSONTokener jSONTokener = this;
+-                StringBuffer stringBuffer = new StringBuffer();
+-                block26: while (true) {
+-                    char c3 = jSONTokener.next();
+-                    switch (c3) {
+-                        case '\u0000': 
+-                        case '\n': 
+-                        case '\r': {
+-                            throw jSONTokener.syntaxError("Unterminated string");
+-                        }
+-                        case '\\': {
+-                            c3 = jSONTokener.next();
+-                            switch (c3) {
+-                                case 'b': {
+-                                    stringBuffer.append('\b');
+-                                    continue block26;
+-                                }
+-                                case 't': {
+-                                    stringBuffer.append('\t');
+-                                    continue block26;
+-                                }
+-                                case 'n': {
+-                                    stringBuffer.append('\n');
+-                                    continue block26;
+-                                }
+-                                case 'f': {
+-                                    stringBuffer.append('\f');
+-                                    continue block26;
+-                                }
+-                                case 'r': {
+-                                    stringBuffer.append('\r');
+-                                    continue block26;
+-                                }
+-                                case 'u': {
+-                                    stringBuffer.append((char)Integer.parseInt(jSONTokener.a(4), 16));
+-                                    continue block26;
+-                                }
+-                                case 'x': {
+-                                    stringBuffer.append((char)Integer.parseInt(jSONTokener.a(2), 16));
+-                                    continue block26;
+-                                }
+-                            }
+-                            stringBuffer.append(c3);
+-                            continue block26;
+-                        }
+-                    }
+-                    if (c3 == c2) {
+-                        return stringBuffer.toString();
+-                    }
+-                    stringBuffer.append(c3);
+-                }
+-            }
+-            case '{': {
+-                this.back();
+-                return new JSONObject(this);
+-            }
+-            case '[': {
+-                this.back();
+-                return new JSONArray(this);
+-            }
+-        }
+-        StringBuffer stringBuffer = new StringBuffer();
+-        char c4 = c;
+-        while (c >= ' ' && ",:]}/\\\"[{;=#".indexOf(c) < 0) {
+-            stringBuffer.append(c);
+-            c = this.next();
+-        }
+-        this.back();
+-        String string = stringBuffer.toString().trim();
+-        if (string.equals("")) {
+-            throw this.syntaxError("Missing value.");
+-        }
+-        if (string.equals("null")) {
+-            return JSONObject.NULL;
+-        }
+-        if (c4 >= '0' && c4 <= '9' || c4 == '.' || c4 == '-' || c4 == '+') {
+-            if (c4 == '0') {
+-                if (string.length() > 2 && (string.charAt(1) == 'x' || string.charAt(1) == 'X')) {
+-                    try {
+-                        return new Integer(Integer.parseInt(string.substring(2), 16));
+-                    }
+-                    catch (Exception exception) {
+-                    }
+-                } else {
+-                    try {
+-                        return new Integer(Integer.parseInt(string, 8));
+-                    }
+-                    catch (Exception exception) {}
+-                }
+-            }
+-            try {
+-                return Integer.valueOf(string);
+-            }
+-            catch (Exception exception) {
+-                try {
+-                    return new Long(Long.parseLong(string));
+-                }
+-                catch (Exception exception2) {}
+-            }
+-        }
+-        return string;
+-    }
+-
+-    public JSONException syntaxError(String string) {
+-        return new JSONException(string + this.toString());
+-    }
+-
+-    public String toString() {
+-        return " at character " + this.a + " of " + this.a;
+-    }
+-}
+-
+diff -ruN original/vParser/a.java offline/vParser/a.java
+--- original/vParser/a.java	2026-11-26 04:34:46.366876166 +0000
++++ offline/vParser/a.java	1970-01-01 00:00:00.000000000 +0000
+@@ -1,22 +0,0 @@
+-/*
+- * Decompiled with CFR 0.152.
+- */
+-package vParser;
+-
+-final class a {
+-    private a(byte by) {
+-    }
+-
+-    public final boolean equals(Object object) {
+-        return object == null || object == this;
+-    }
+-
+-    public final String toString() {
+-        return "null";
+-    }
+-
+-    a() {
+-        this(0);
+-    }
+-}
+-
